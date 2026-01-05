@@ -20,7 +20,7 @@ class GoogleOAuthTest {
 
     @Test
     void getOAuthUser() {
-        String code = "4/0ATX87lN5lJ7S8QJlgCQ6Fc3cQRUBmxf5Eba80ZZPL1O05kkQvJPT4i2_tscJ5nBNtwI0yQ";
+        String code = "4/0ATX87lOfUhj8tAIrr8eERYvazokmTSaPVGlboC9_ISpYJ7XnO9-pL_AsLLLQGhiTi8_hHQ";
         OAuthUser oAuthUser = oAuth.getOAuthUser(code);
         System.out.println(oAuthUser);
     }

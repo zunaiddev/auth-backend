@@ -59,7 +59,7 @@ public class User {
         this.password = password;
         this.provider = provider;
         this.role = Role.USER;
-        this.status = isAuth ? UserStatus.ACTIVE : UserStatus.INACTIVE;
+        this.status = isAuth ? UserStatus.ACTIVE : UserStatus.UNVERIFIED;
         this.locked = false;
         this.enabled = isAuth;
     }

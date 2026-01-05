@@ -42,10 +42,6 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public SignupRes signup(SignupReq req) {
-        if (userService.existsByEmail(req.email())) {
-            throw new ConflictException("user with email " + req.email() + " already exists");
-        }
-
         User user = userService.create(req.name(), req.email(), req.password());
 
         Otp otp = otpService.generate(user, Purpose.VERIFICATION);

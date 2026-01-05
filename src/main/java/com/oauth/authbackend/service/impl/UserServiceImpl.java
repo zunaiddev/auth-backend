@@ -1,6 +1,7 @@
 package com.oauth.authbackend.service.impl;
 
 import com.oauth.authbackend.enums.AuthProvider;
+import com.oauth.authbackend.exception.ConflictException;
 import com.oauth.authbackend.model.User;
 import com.oauth.authbackend.repository.UserRepo;
 import com.oauth.authbackend.service.UserService;
@@ -17,7 +18,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User save(User user) {
-
         if (user.getId() != null) {
             throw new RuntimeException("User id must be null");
         }
@@ -27,7 +27,11 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User update(User user) {
-        return null;
+        if (user.getId() == null) {
+            throw new RuntimeException("User id must not be null");
+        }
+
+        return repo.save(user);
     }
 
     @Override
@@ -54,13 +58,22 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User create(String name, String email, String password) {
-        User user = new User(name, email, password, AuthProvider.GOOGLE);
+        User user = findByEmail(email);
 
-        return this.save(user);
+        if (user != null) {
+            if (user.isEnabled()) throw new ConflictException("User already exists");
+
+            user.setName(name);
+            user.setPassword(password);
+
+            return this.update(user);
+        }
+
+        return save(new User(name, email, password, AuthProvider.NONE));
     }
 
     @Override
     public boolean existsByEmail(String email) {
-        return repo.existsByEmail();
+        return repo.existsByEmail(email);
     }
 }
